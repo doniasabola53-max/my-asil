@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام اداره النتائج ولجنه الرأفه</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+    <style>
+  body {
+    background: linear-gradient(135deg, #d5b6f2 0%, #b4a3c4 100%) !important;
+    min-height: 100vh;
+  }
+
+  .card {
+    background-color: #ffffff !important;
+    border: 1px solid #dfd0f0 !important;
+    border-radius: 14px !important;
+  }
+
+  .card h1,
+  .card h2,
+  .card h3,
+  .card h4,
+  .card h5 {
+    color: #8f58d2 !important;
+  }
+
+  .form-control:focus {
+    border-color: #4c268e !important;
+    box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.2) !important;
+  }
+
+  #addStudentBtn,
+  .btn-primary {
+    background-color: #6d28d9 !important;
+    border-color: #6d28d9 !important;
+    color: #ffffff !important;
+  }
+
+  #addStudentBtn:hover,
+  .btn-primary:hover {
+    background-color: #5b21b6 !important;
+    border-color: #5b21b6 !important;
+  }
+
+  #leniencyBtn,
+  .btn-success {
+    background-color: #9333ea !important;
+    border-color: #9333ea !important;
+    color: #ffffff !important;
+  }
+
+  #leniencyBtn:hover,
+  .btn-success:hover {
+    background-color: #430c73 !important;
+    border-color: #79757d !important;
+  }
+
+  .badge.bg-primary {
+    background-color: #552c9c !important;
+  }
+</style>
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+  <div class="row justify-content-center">
+  <div class="col-lg-8">
+    <!-- عنوان النظام -->
+<div class="text-center mb-4">
+<h1 class="h3 fw-bold text-primary">نظام إدارة النتائج</h1>
+<p class="text-muted mb-0">إدخال بيانات الطلاب وحساب درجات لجنة الرأفة</p>
+</div>
+
+<!-- بطاقة إدخال البيانات -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-3">إدخال بيانات الطالب</h2>
+
+        <!-- صندوق رسائل الخطأ (فارغ في البداية) -->
+        <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+        <form id="studentForm" novalidate>
+          <div class="row g-3">
+            <!-- اسم الطالب -->
+            <div class="col-12">
+              <label for="studentName" class="form-label">اسم الطالب</label>
+              <input
+                type="text"
+                id="studentName"
+                class="form-control"
+                placeholder="أدخل اسم الطالب"
+              />
+            </div>
+
+            <!-- درجات ثلاث مواد -->
+            <div class="col-md-4">
+              <label for="subject1" class="form-label">درجة المادة الأولى</label>
+              <input
+                type="number"
+                id="grade1"
+                class="form-control"
+                placeholder="0 - 100"
+                min="0"
+                max="100"
+                step="any"
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label for="subject2" class="form-label">درجة المادة الثانية</label>
+              <input
+                type="number"
+                id="grade2"
+                class="form-control"
+                placeholder="0 - 100"
+                min="0"
+                max="100"
+                step="any"
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label for="subject3" class="form-label">درجة المادة الثالثة</label>
+              <input
+                type="number"
+                id="grade3"
+                class="form-control"
+                placeholder="0 - 100"
+                min="0"
+                max="100"
+                step="any"
+              />
+            </div>
+
+            <!-- نسبة الحضور -->
+            <div class="col-12">
+              <label for="attendance" class="form-label">نسبة الحضور (%)</label>
+              <input
+                type="number"
+                id="attendance"
+                class="form-control"
+                placeholder="0 - 100"
+                min="0"
+                max="100"
+                step="any"
+              />
+            </div>
+          </div>
+
+          <!-- أزرار التحكم -->
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button type="button" id="addStudentBtn" class="btn btn-primary px-4">
+              إضافة طالب
+            </button>
+            <button type="button" id="leniencyBtn" class="btn btn-success px-4">
+              تفعيل لجنة الرأفة
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- قائمة الطلاب المضافين بنجاح -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-3">قائمة الطلاب المضافين</h2>
+        <div id="studentsListBox" class="text-muted"></div>
+      </div>
+    </div>
+
+    <!-- التقرير النهائي للجنة الرأفة -->
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-3">التقرير النهائي للجنة الرأفة</h2>
+        <div id="reportBox" class="text-muted"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="http://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
